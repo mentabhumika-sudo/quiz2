@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Quiz App</title>
+    <style>
+        body {
+            font-family: Arial;
+            background:pink;
+            text-align: center;
+        }
+        .quiz-container {
+            background: pink;
+            padding: 20px;
+            width: 400px;
+            margin: 100px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        button {
+            display: block;
+            margin: 10px auto;
+            padding: 10px;
+            width: 80%;
+            cursor: pointer;
+        }
+        #nextBtn {
+            background: green;
+            color: rgb(255, 255, 255);
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2 id="question">Question here</h2>
+    <div id="options"></div>
+    <button id="nextBtn">Next</button>
+    <h3 id="score"></h3>
+</div>
+
+<script>
+const quiz = [
+    {
+        question: "What is the capital of India?",
+        options: ["Mumbai", "Delhi", "Chennai", "Kolkata"],
+        answer: "Delhi"
+    },
+    {
+        question: "Which language runs in the browser?",
+        options: ["Python", "Java", "C++", "JavaScript"],
+        answer: "JavaScript"
+    },
+    {
+        question: "What does HTML stand for?",
+        options: ["Hyper Text Markup Language", "High Text Machine Language", "Hyper Tool Markup Language", "None"],
+        answer: "Hyper Text Markup Language"
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+    const q = quiz[currentQuestion];
+    document.getElementById("question").innerText = q.question;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.innerText = option;
+        btn.onclick = () => selectAnswer(option);
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function selectAnswer(selected) {
+    if (selected === quiz[currentQuestion].answer) {
+        score++;
+    }
+    document.getElementById("nextBtn").disabled = false;
+}
+
+document.getElementById("nextBtn").onclick = () => {
+    currentQuestion++;
+    if (currentQuestion < quiz.length) {
+        loadQuestion();
+    } else {
+        document.querySelector(".quiz-container").innerHTML =
+            "<h2>Your Score: " + score + "/" + quiz.length + "</h2>";
+    }
+};
+
+loadQuestion();
+</script>
+
+</body>
+</html>
